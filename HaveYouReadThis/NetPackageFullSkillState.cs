@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Text;
 using Newtonsoft.Json;
 
 namespace HaveYouReadThis
@@ -36,7 +35,5 @@ namespace HaveYouReadThis
             var pi = JsonConvert.DeserializeObject<Dictionary<string, ProgressionInfo>>(progressionInfoJson);
             ProgressionInfo.AddForPlayer(playerStableId, pi);
         }
-
-        public override int GetLength() => Encoding.UTF8.GetByteCount(playerStableId) + Encoding.UTF8.GetByteCount(progressionInfoJson);
     }
 }

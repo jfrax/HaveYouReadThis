@@ -14,12 +14,13 @@ namespace HaveYouReadThis
             if (player == null)
                 return "";
 
-            var world = GameManager.Instance.World;
-            var ppd = world.GetGameManager()
-                .GetPersistentPlayerList()
-                .GetPlayerDataFromEntityID(player.entityId);
+            // Every link here can be null while a session is being torn down (e.g. the host
+            // shuts down and the client is mid-disconnect), so stay null-safe all the way.
+            var ppd = GameManager.Instance?.World?.GetGameManager()
+                ?.GetPersistentPlayerList()
+                ?.GetPlayerDataFromEntityID(player.entityId);
 
-            return ppd?.PlatformData.PrimaryId.CombinedString;
+            return ppd?.PlatformData?.PrimaryId?.CombinedString;
         }
 
         public static EntityPlayer FindPlayerByStableId(string stableId)
@@ -60,7 +61,14 @@ namespace HaveYouReadThis
 
         public static bool LocalPlayerExists()
         {
-            return GameManager.Instance.myEntityPlayerLocal != null;
+            // During disconnect the world and persistent player list are torn down before
+            // myEntityPlayerLocal is cleared, so a non-null local player alone isn't enough
+            // to mean "we're in a live session".
+            var gm = GameManager.Instance;
+            return gm != null
+                   && gm.myEntityPlayerLocal != null
+                   && gm.World != null
+                   && gm.persistentPlayers != null;
         }
         
         public static string ModSaveDir =>

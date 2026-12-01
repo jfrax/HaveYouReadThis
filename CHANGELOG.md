@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.4.0 — Base game update compatibility
+
+- Removed the `GetLength()` overrides from `NetPackageFullSkillState` and
+  `NetPackageIndividualSkillState`. The base game dropped `NetPackage.GetLength`
+  entirely (vanilla packages no longer implement it either), so the overrides no
+  longer compile. Wire format is unchanged: `read`/`write` are untouched.
+
 ## 5.1.1 — Fix stale party-progress text
 
 - The item-description party progress (`GetPartyProgressString`) no longer lags or

@@ -1,6 +1,4 @@
-﻿using System.Text;
-
-namespace HaveYouReadThis
+﻿namespace HaveYouReadThis
 {
     public class NetPackageIndividualSkillState : NetPackage
     {
@@ -58,7 +56,5 @@ namespace HaveYouReadThis
             
             ProgressionInfo.UpdateForPlayer(playerStableId, skillName, skillNewLevel);
         }
-
-        public override int GetLength() => Encoding.UTF8.GetByteCount(playerStableId) + Encoding.UTF8.GetByteCount(skillName) + 4;
     }
 }

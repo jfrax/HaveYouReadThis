@@ -84,6 +84,11 @@ namespace HaveYouReadThis
             var localPlayer = GameManager.Instance.myEntityPlayerLocal;
             var myId = Utilities.GetStablePlayerId(localPlayer);
 
+            // Dictionary.TryGetValue throws on a null key; GetStablePlayerId returns null
+            // when the player's persistent data is already gone (e.g. mid-disconnect).
+            if (string.IsNullOrEmpty(myId) || ItemClass.list == null)
+                return;
+
             if (!AllPlayerProgressions.TryGetValue(myId, out var myProgressions))
                 return;
             var otherPlayers = GetOtherPlayers(myId);
@@ -183,6 +188,9 @@ namespace HaveYouReadThis
             var localPlayer = GameManager.Instance.myEntityPlayerLocal;
             var myId = Utilities.GetStablePlayerId(localPlayer);
             var normalizedKey = unlockKey.ToLower();
+
+            if (string.IsNullOrEmpty(myId))
+                return string.Empty;
 
             if (!AllPlayerProgressions.TryGetValue(myId, out var myData))
                 return string.Empty;
